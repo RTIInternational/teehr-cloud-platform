@@ -34,3 +34,8 @@ resource "aws_iam_role_policy_attachment" "control_plane_upload_staging" {
   role       = aws_iam_role.control_plane_irsa.name
   policy_arn = aws_iam_policy.control_plane_upload_staging.arn
 }
+
+resource "aws_iam_role_policy_attachment" "control_plane_layer_tiles" {
+  role       = aws_iam_role.control_plane_irsa.name
+  policy_arn = aws_iam_policy.control_plane_layer_tiles.arn
+}

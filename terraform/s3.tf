@@ -177,6 +177,60 @@ resource "aws_s3_bucket_lifecycle_configuration" "upload_staging" {
   }
 }
 
+# Layer vector tiles (ADR-0026 in teehr-cloud-core): a PMTiles archive per layer, built
+# by a control-plane job (which uploads it with a presigned URL) and served through the
+# API after its read check. Private, and no expiry: an archive is replaced (and the old
+# one deleted) when its layer's tiles are rebuilt, and deleted with its layer.
+resource "aws_s3_bucket" "layer_tiles" {
+  bucket = var.layer_tiles_bucket
+
+  tags = {
+    Name        = var.layer_tiles_bucket
+    Environment = var.environment
+    Project     = var.project_name
+  }
+}
+
+resource "aws_s3_bucket_public_access_block" "layer_tiles" {
+  bucket = aws_s3_bucket.layer_tiles.id
+
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+resource "aws_s3_bucket_ownership_controls" "layer_tiles" {
+  bucket = aws_s3_bucket.layer_tiles.id
+  rule {
+    object_ownership = "BucketOwnerEnforced"
+  }
+}
+
+resource "aws_s3_bucket_server_side_encryption_configuration" "layer_tiles" {
+  bucket = aws_s3_bucket.layer_tiles.id
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm = "AES256"
+    }
+  }
+}
+
+# No expiry; only an upload a failed build left unfinished goes.
+resource "aws_s3_bucket_lifecycle_configuration" "layer_tiles" {
+  bucket = aws_s3_bucket.layer_tiles.id
+
+  rule {
+    id     = "abort-incomplete-uploads"
+    status = "Enabled"
+    filter {}
+
+    abort_incomplete_multipart_upload {
+      days_after_initiation = 1
+    }
+  }
+}
+
 # Browsers PUT files straight to the bucket with a presigned URL, so the web origins
 # that upload need CORS. None configured: no CORS rule (CLI/SDK uploads still work).
 resource "aws_s3_bucket_cors_configuration" "upload_staging" {

@@ -67,9 +67,14 @@ output "upload_staging_bucket" {
   description = "Bucket where uploaded files wait to be loaded (teehr-cloud-core control-plane)"
 }
 
+output "layer_tiles_bucket" {
+  value       = aws_s3_bucket.layer_tiles.bucket
+  description = "Bucket holding layers' vector tiles (teehr-cloud-core control-plane, ADR-0026)"
+}
+
 output "control_plane_role_arn" {
   value       = aws_iam_role.control_plane_irsa.arn
-  description = "ARN of the IRSA role for the teehr-control-plane service account: the upload staging bucket only"
+  description = "ARN of the IRSA role for the teehr-control-plane service account: the upload staging and layer tiles buckets only"
 }
 
 output "hefs_data_bucket" {

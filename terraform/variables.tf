@@ -155,6 +155,14 @@ variable "upload_staging_bucket" {
   EOT
 }
 
+variable "layer_tiles_bucket" {
+  type        = string
+  description = <<-EOT
+  Name of the bucket holding layers' vector tiles, one PMTiles archive per layer
+  (teehr-cloud-core control-plane, ADR-0026). Not expired.
+  EOT
+}
+
 variable "upload_staging_retention_days" {
   type        = number
   default     = 7

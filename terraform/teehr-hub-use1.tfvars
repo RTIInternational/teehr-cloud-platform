@@ -33,6 +33,7 @@ iceberg_warehouse_bucket  = "teehr-iceberg-warehouse-use1"
 icechunk_warehouse_bucket = "teehr-icechunk-warehouse-use1"
 db_backup_bucket          = "teehr-db-backups-use1"
 upload_staging_bucket     = "teehr-upload-staging-use1"
+layer_tiles_bucket        = "teehr-layer-tiles-use1"
 upload_cors_origins       = ["https://dashboards.teehr.rtiamanzi.org", "https://control-plane.teehr.rtiamanzi.org"]
 
 # HEFS-FEWS data (teehr-hub#525).

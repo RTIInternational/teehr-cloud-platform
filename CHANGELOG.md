@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased (layer tiles bucket)
+
+### Summary
+- A bucket for layers' vector tiles (teehr-cloud-core ADR-0026), separate from upload staging, whose objects expire.
+
+### What Changed
+- `s3.tf`: `layer_tiles` bucket: private, encrypted, owner-enforced, no expiry (only incomplete multipart uploads are
+  aborted after a day).
+- `control-plane-policies.tf`, `control-plane-irsa.tf`: the control plane's role reads, writes, lists and deletes in it.
+- `variables.tf`, `outputs.tf`: `layer_tiles_bucket`; use1 sets `teehr-layer-tiles-use1`.
+
 ## Unreleased (us-east-2 teardown)
 
 ### Summary
