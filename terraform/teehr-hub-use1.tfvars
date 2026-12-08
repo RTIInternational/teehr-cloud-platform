@@ -42,3 +42,8 @@ hefs_data_bucket = "ciroh-rti-hefs-data-use1"
 # CIROH project IDs for dedicated node groups
 # Each project ID will create: nb-r5-xlarge-{id}, nb-r5-4xlarge-{id}, spark-r5-4xlarge-spot-{id}
 project_ids = ["MMM", "Testbed", "FIRO", "ResOps", "FFF"]
+
+# NetworkPolicy enforcement: true once JupyterHub runs in its own namespace
+# (its cutover runbook in teehr-hub); before that, the old JupyterHub policies
+# in teehr-hub would stop its hub reaching Keycloak.
+enable_network_policy = false
