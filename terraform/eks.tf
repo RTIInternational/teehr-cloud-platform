@@ -294,12 +294,10 @@ module "eks" {
     vpc-cni = {
       before_compute              = true
       resolve_conflicts_on_update = "OVERWRITE"
-      # Pods get a private IPv6 address that the node translates on the way
-      # out, so traffic to IPv6 destinations skips the NAT gateway.
-      configuration_values = var.enable_ipv6_egress ? jsonencode({
-        env  = { ENABLE_V6_EGRESS = "true" }
-        init = { env = { ENABLE_V6_EGRESS = "true" } }
-      }) : null
+      # IPv6 egress: pods get a private IPv6 address that the node translates on
+      # the way out, so traffic to IPv6 destinations skips the NAT gateway.
+      # Network policies: enforced by the node agent (local.vpc_cni_config).
+      configuration_values = length(local.vpc_cni_config) > 0 ? jsonencode(local.vpc_cni_config) : null
     }
     aws-ebs-csi-driver = {
       resolve_conflicts_on_create = "OVERWRITE"
@@ -704,4 +702,19 @@ moved {
 moved {
   from = module.eks.aws_eks_addon.this["vpc-cni"]
   to   = module.eks.aws_eks_addon.before_compute["vpc-cni"]
+}
+
+locals {
+  # The VPC CNI add-on's settings: IPv6 egress (var.enable_ipv6_egress) and
+  # NetworkPolicy enforcement (var.enable_network_policy), in standard mode: a
+  # new pod's traffic is allowed for the moment until its policies apply, and
+  # pods no policy selects stay open (strict mode would deny those too, and
+  # most of teehr-hub has no policies).
+  vpc_cni_config = merge(concat(
+    var.enable_ipv6_egress ? [{
+      env  = { ENABLE_V6_EGRESS = "true" }
+      init = { env = { ENABLE_V6_EGRESS = "true" } }
+    }] : [],
+    var.enable_network_policy ? [{ enableNetworkPolicy = "true" }] : [],
+  )...)
 }
