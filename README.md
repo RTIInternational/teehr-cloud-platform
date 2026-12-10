@@ -91,6 +91,13 @@ terraform output
    load balancer, copy its `ingress_elb_hostname` output into `terraform/global/teehr-hub.tfvars`.
 3. Re-run the plan (`terraform plan -var-file=teehr-hub-use1.tfvars`, or the workflow with no `targets`) and
    confirm it reports no pending changes.
+4. Alerts (`alarms.tf`, such as NAT gateway traffic) go to the `alerts_topic_arn` SNS topic. Subscribe emails
+   by hand, since this repo is public; each address confirms from the email AWS sends:
+
+   ```bash
+   aws sns subscribe --region us-east-1 --protocol email \
+     --topic-arn "$(terraform output -raw alerts_topic_arn)" --notification-endpoint <address>
+   ```
 
 ### Building a new regional stack
 

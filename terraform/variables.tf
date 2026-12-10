@@ -188,3 +188,20 @@ variable "hefs_data_bucket" {
   Name of the public HEFS-FEWS data bucket (s3.tf), or null for no bucket.
   EOT
 }
+
+variable "nat_alarm_hourly_gb" {
+  type        = number
+  default     = 5
+  description = <<-EOT
+  NAT gateway traffic, in GB per hour, that sends an alert (alarms.tf). The usual
+  hour is about 0.1 GB.
+  EOT
+}
+
+variable "nat_alarm_daily_gb" {
+  type        = number
+  default     = 30
+  description = <<-EOT
+  NAT gateway traffic, in GB per day, that sends an alert (alarms.tf).
+  EOT
+}

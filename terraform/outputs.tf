@@ -86,3 +86,8 @@ output "hefs_data_s3_writers_group" {
   value       = local.hefs_data_enabled ? aws_iam_group.hefs_data_s3_writers[0].name : null
   description = "IAM group whose members can write to the HEFS-FEWS data bucket; membership is managed by hand"
 }
+
+output "alerts_topic_arn" {
+  value       = aws_sns_topic.alerts.arn
+  description = "ARN of the SNS topic for platform alerts (alarms.tf); subscribe emails to it by hand"
+}
