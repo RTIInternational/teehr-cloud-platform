@@ -75,6 +75,11 @@ locals {
     {
       name            = "teehr-hub/teehr-prefect-v1"
       max_image_count = 5
+    },
+    {
+      # The lean TEEHR v1 notebook image (teehr-cloud-core jupyterhub-docker/Dockerfile.jupyter-v1).
+      name            = "teehr-hub/jupyter-v1"
+      max_image_count = 5
     }
   ]
 }
