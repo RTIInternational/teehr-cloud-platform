@@ -16,8 +16,11 @@ data "aws_iam_policy_document" "iceberg_s3_warehouse_readonly_trust_policy" {
     condition {
       test     = "StringEquals"
       variable = "${replace(module.eks.cluster_oidc_issuer_url, "https://", "")}:sub"
+      # JupyterHub's own namespace (teehr-cloud-core jupyterhub/), and the
+      # platform's until notebooks have moved out of it.
       values = [
-        "system:serviceaccount:teehr-hub:jupyter"
+        "system:serviceaccount:teehr-hub:jupyter",
+        "system:serviceaccount:teehr-hub-jupyter:jupyter",
       ]
     }
   }
