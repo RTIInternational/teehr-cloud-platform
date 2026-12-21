@@ -131,6 +131,16 @@ variable "enable_ipv6_egress" {
   EOT
 }
 
+variable "enable_network_policy" {
+  type        = bool
+  default     = false
+  description = <<-EOT
+  Enforce Kubernetes NetworkPolicies (the VPC CNI's network policy agent).
+  Without it, policies (e.g. JupyterHub's, teehr-cloud-core jupyterhub/) are
+  accepted but do nothing.
+  EOT
+}
+
 variable "db_backup_bucket" {
   type        = string
   description = <<-EOT
