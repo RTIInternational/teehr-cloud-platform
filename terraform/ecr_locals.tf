@@ -73,7 +73,17 @@ locals {
       max_image_count = 5
     },
     {
+      # The control plane plus teehr-icechunk: gridded runs' jobs (teehr-cloud-core control-plane/garden.yaml).
+      name            = "teehr-hub/teehr-control-plane-icechunk"
+      max_image_count = 5
+    },
+    {
       name            = "teehr-hub/teehr-prefect-v1"
+      max_image_count = 5
+    },
+    {
+      # teehr-prefect-v1 plus teehr-icechunk: the v1 gridded ingests (teehr-hub prefect-workflows/v1/Dockerfile).
+      name            = "teehr-hub/teehr-prefect-v1-icechunk"
       max_image_count = 5
     },
     {
