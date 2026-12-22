@@ -46,4 +46,4 @@ project_ids = ["MMM", "Testbed", "FIRO", "ResOps", "FFF"]
 # NetworkPolicy enforcement: true once JupyterHub runs in its own namespace
 # (its cutover runbook in teehr-hub); before that, the old JupyterHub policies
 # in teehr-hub would stop its hub reaching Keycloak.
-enable_network_policy = false
+enable_network_policy = true
